@@ -273,6 +273,122 @@
     gap: 8px;
 }
 
+/* ── 7. Certification Achievement Card ──────────────────────── */
+.cert-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-8);
+    margin-bottom: var(--space-10);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #FFFFFF, var(--color-bg)) padding-box,
+        linear-gradient(135deg, var(--color-primary), var(--color-accent)) border-box;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    scroll-margin-top: 120px;
+    transition: transform var(--duration-normal) var(--ease-out-expo),
+        box-shadow var(--duration-normal) ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg), 0 0 28px var(--color-accent-glow);
+}
+
+.cert-card__ribbon {
+    position: absolute;
+    top: 24px;
+    right: -38px;
+    width: 150px;
+    padding: 5px 0;
+    transform: rotate(45deg);
+    background: var(--color-primary);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.cert-card__badge {
+    position: relative;
+    flex: 0 0 148px;
+    border-radius: 50%;
+    overflow: hidden;
+    transition: transform var(--duration-slow) var(--ease-spring);
+}
+
+.cert-card__badge img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Light sheen that sweeps across the badge on hover */
+.cert-card__badge::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+    transform: translateX(-100%);
+}
+
+.cert-card:hover .cert-card__badge {
+    transform: scale(1.05);
+}
+
+.cert-card:hover .cert-card__badge::after {
+    transform: translateX(100%);
+    transition: transform 900ms ease;
+}
+
+.cert-card__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.cert-card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+    padding-right: var(--space-10);
+}
+
+.cert-card__description {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    color: rgba(74, 0, 106, 0.75);
+    margin-bottom: var(--space-4);
+}
+
+.cert-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-8);
+    font-family: var(--font-mono);
+}
+
+.cert-card__meta dt {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(74, 0, 106, 0.7);
+}
+
+.cert-card__meta dd {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text);
+}
+
 /* ═══════════════════════════════════════════════════════════════
    RESPONSIVE
 ═══════════════════════════════════════════════════════════════ */
@@ -301,6 +417,38 @@
     .resume-actions {
         flex-direction: column;
         align-items: center;
+    }
+
+    .cert-card {
+        flex-direction: column;
+        gap: var(--space-5);
+        padding: var(--space-8) var(--space-5) var(--space-6);
+        text-align: center;
+    }
+
+    .cert-card__badge {
+        flex-basis: auto;
+        width: 132px;
+    }
+
+    .cert-card__title {
+        font-size: 1.5rem;
+        padding-right: 0;
+    }
+
+    .cert-card__meta {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cert-card:hover,
+    .cert-card:hover .cert-card__badge {
+        transform: none;
+    }
+
+    .cert-card__badge::after {
+        display: none;
     }
 }
 
